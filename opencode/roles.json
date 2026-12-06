@@ -1,0 +1,28 @@
+{
+  "_comment": "One opencode agent per 100x config role. Edit a model here, run `node scripts/build-opencode-agents.mjs`, commit opencode/agents, then run the `100x config role` lines it prints so 100x and opencode name the same models. A model is `provider/model#variant` as `opencode models` lists it. A null model means the agent runs on the model of the chat that starts it. Prices are opencode-go per 1M tokens (input / output / cache read), read from ~/.cache/opencode/models.json on 2026-12-06.",
+  "roles": {
+    "builder": {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "why": "The thread that spends the most tokens, in long tool loops that are mostly cache reads. $0.15 / $0.60 / $0.003 with 1M context, and the model the pstack swarm already runs as its default."
+    },
+    "quick": {
+      "model": "opencode-go/deepseek-v4.1-flash#low",
+      "why": "Mockups, wrap ups and the modes that only read. Same model as the builder at low effort, so it spends fewer reasoning tokens."
+    },
+    "review": {
+      "model": "opencode-go/glm-5.3#high",
+      "steps": 60,
+      "why": "The judge must be another vendor than the builder. $1.40 / $4.40 / $0.26, the dearest model here, the pstack judgment model, and it runs at most review.rounds times, one at a time."
+    },
+    "fallback": {
+      "model": "opencode-go/gpt-6-luna#high",
+      "steps": 60,
+      "why": "Starts only when the judge cannot. A third vendor at $0.10 / $0.50 / $0.01, double past 272K context."
+    },
+    "overnight": {
+      "model": null,
+      "steps": 200,
+      "why": "Children of a night and parallel versions. 100x leaves the overnight model empty by default so children follow the thread, and a missing model is that in opencode."
+    }
+  }
+}
