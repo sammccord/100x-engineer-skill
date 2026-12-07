@@ -14,9 +14,10 @@ The models and the reasons for each are in `roles.json`.
 
 ## Cost
 
-- The builder and quick agents run the cheapest model with a large context, because they spend the most tokens.
-- Only the judge runs a dear model, and only for the judge rounds.
+- The builder and quick agents spend the most tokens, so they run the model with the best score per dollar past 100K context.
+- The judge runs once per polish pass and once per review round. It runs a stronger model than the builder, on another vendor, and that model must see screenshots.
 - The judges deny `skill`, `webfetch`, `websearch` and `subagent`. A judge loads no skill text and starts no agent.
+- A judge writes only under `.100x/review/` and `.100x/loops/`, the two folders its brief names.
 - A child may load only the `100x` skills and their companions, `unslop-text` and `boneworks`.
 - The judges have a step limit of 60. A child has a limit of 200.
 

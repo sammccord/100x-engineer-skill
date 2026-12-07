@@ -44,12 +44,12 @@ Classify every turn before you act.
 
 When a skill says to start a judge, a child or a helper through the app's subagent tool, start the agent for its role.
 
-- review. `100x-review` on opencode-go/glm-5.3#high.
-- fallback. `100x-fallback` on opencode-go/gpt-6-luna#high. Only after `100x-review` failed or returned no verdict.
+- review. `100x-review` on opencode-go/minimax-m4#high.
+- fallback. `100x-fallback` on opencode-go/claude-haiku-5-5#high. Only after `100x-review` failed or returned no verdict.
 - overnight. `100x-overnight` on this chat's model. Night children and parallel versions.
 - quick. `100x-quick` on opencode-go/deepseek-v4.1-flash#low. A primary agent the owner picks, not a subagent.
 
-When `100x review-call` prints `via harness`, start `100x-review` and pass `delegateTask.task` as the prompt, word for word. When `target.model` names a model other than opencode-go/glm-5.3#high, the judge still runs on opencode-go/glm-5.3#high. Say so in one line.
+When `100x review-call` prints `via harness`, start `100x-review` and pass `delegateTask.task` as the prompt, word for word. When `target.model` names a model other than opencode-go/minimax-m4#high, the judge still runs on opencode-go/minimax-m4#high. Say so in one line.
 When it prints `via command`, run the command it prints. When it prints `via none`, start `100x-review`.
 
 Start children in one turn, up to the number `subagents.atOnce` allows. Judges run one at a time and do not count toward that number.

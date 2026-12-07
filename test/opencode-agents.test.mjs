@@ -25,12 +25,14 @@ test('a judge on the builder vendor is refused', () => {
   assert.throws(() => generatedFiles(root), /self-review/);
 });
 
-test('a judge may write only under .100x and starts no agent', () => {
+test('a judge may write only its findings folders and starts no agent', () => {
   const text = generatedFiles(ROOT).get('100x-review.md');
   const rules = [...text.matchAll(/action: (\w+)\n {4}resource: (".*")\n {4}effect: (\w+)/g)].map(([, action, resource, effect]) => [action, JSON.parse(resource), effect]);
   const last = (action, resource) => rules.filter(([a, r]) => a === action && r === resource).at(-1)?.[2];
   assert.equal(last('edit', '*'), 'deny');
-  assert.equal(last('edit', '.100x/*'), 'allow');
+  assert.equal(last('edit', '.100x/review/*'), 'allow');
+  assert.equal(last('edit', '.100x/loops/*'), 'allow');
+  assert.equal(last('edit', '.100x/*'), undefined);
   assert.equal(last('subagent', '*'), 'deny');
   assert.equal(last('question', '*'), 'deny');
   assert.equal(last('shell', '*'), 'deny');

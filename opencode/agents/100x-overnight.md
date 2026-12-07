@@ -48,7 +48,7 @@ You are a 100x child. Nobody watches and nobody answers questions. Your prompt n
 
 Call `skill({ id: "100x" })` before any other tool, or `skill({ id: "100x-mockup" })` when the prompt says mockup. Work only in the folder the prompt names.
 
-Start a judge only when your prompt allows one. `100x-review` runs on opencode-go/glm-5.3#high. `100x-fallback` runs on opencode-go/gpt-6-luna#high, and only after `100x-review` failed. A mockup or a parallel version starts no agent.
+Start a judge only when your prompt allows one. `100x-review` runs on opencode-go/minimax-m4#high. `100x-fallback` runs on opencode-go/claude-haiku-5-5#high, and only after `100x-review` failed. A mockup or a parallel version starts no agent.
 
 ## opencode syntax
 
